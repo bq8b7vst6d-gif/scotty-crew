@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scotty Crew — Ride or Die</title>
+  <link rel="icon" type="image/png" href="https://www.genspark.ai/api/files/s/LbBao2jN" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --teal: #3EC9C9;
+  --teal-dark: #2aabab;
+  --pink: #F45B8F;
+  --orange: #F4A233;
+  --brown: #5C3A1E;
+  --cream: #FAF5EC;
+  --dark: #161410;
+  --dark-2: #1E1A15;
+  --mid: #2C2520;
+  --grey: #9C9082;
+  --white: #FFFFFF;
+  --font-display: 'Pacifico', cursive;
+  --font-body: 'Space Grotesk', sans-serif;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background-color: var(--dark); color: var(--cream); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--cream); margin-bottom: 1.25rem; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: var(--font-body); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; border: none; border-radius: 100px; cursor: pointer; transition: var(--transition); white-space: nowrap; }
+.btn--primary { background: var(--teal); color: var(--dark); padding: 14px 32px; }
+.btn--primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(62,201,201,0.35); }
+.btn--ghost { background: transparent; color: var(--cream); padding: 13px 32px; border: 2px solid rgba(255,255,255,0.25); }
+.btn--ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+.btn--small { background: var(--teal); color: var(--dark); padding: 10px 20px; font-size: 0.82rem; }
+.btn--small:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(22,20,16,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 68px; }
+.nav__logo { display: flex; align-items: center; transition: opacity var(--transition); }
+.nav__logo:hover { opacity: 0.8; }
+.nav__logo img { height: 42px; width: auto; object-fit: contain; mix-blend-mode: screen; transition: transform var(--transition); }
+.nav__logo:hover img { transform: scale(1.05); }
+.nav__links { display: flex; list-style: none; gap: 2.5rem; }
+.nav__links a { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); transition: color var(--transition); position: relative; }
+.nav__links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--teal); transition: width var(--transition); }
+.nav__links a:hover { color: var(--cream); }
+.nav__links a:hover::after { width: 100%; }
+.nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav__burger span { display: block; width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: var(--transition); }
+.nav__mobile { display: none; flex-direction: column; background: var(--dark-2); padding: 1rem 24px 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+.nav__mobile a { font-size: 1rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); transition: color var(--transition); }
+.nav__mobile a:last-child { border-bottom: none; }
+.nav__mobile a:hover { color: var(--teal); }
+.nav__mobile.open { display: flex; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 24px 60px; max-width: 1160px; margin: 0 auto; gap: 3rem; position: relative; }
+.hero__bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; }
+.shape--1 { width: 600px; height: 600px; background: var(--teal); top: -200px; right: -100px; animation: floatShape 12s ease-in-out infinite; }
+.shape--2 { width: 400px; height: 400px; background: var(--pink); bottom: 10%; left: -100px; animation: floatShape 15s ease-in-out infinite reverse; }
+.shape--3 { width: 300px; height: 300px; background: var(--orange); top: 40%; left: 40%; animation: floatShape 18s ease-in-out infinite 3s; }
+@keyframes floatShape { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-40px) scale(1.05); } }
+.hero__content { flex: 1; max-width: 560px; }
+.hero__eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.hero__eyebrow::before { content: ''; display: inline-block; width: 24px; height: 2px; background: var(--teal); }
+.hero__title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.05; color: var(--cream); margin-bottom: 1.5rem; }
+.hero__sub { font-size: 1.1rem; line-height: 1.65; color: var(--grey); margin-bottom: 2.5rem; max-width: 420px; }
+.hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero__graphic { flex: 0 0 auto; width: min(460px, 45vw); display: flex; align-items: center; justify-content: center; position: relative; }
+.hero__img-main { width: 100%; animation: floatImg 6s ease-in-out infinite; filter: drop-shadow(0 24px 60px rgba(62,201,201,0.2)); mix-blend-mode: screen; }
+.hero__img-skull { position: absolute; bottom: -10px; left: -20px; width: 110px; mix-blend-mode: screen; animation: floatImg 8s ease-in-out infinite reverse; opacity: 0.9; }
+@keyframes floatImg { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-18px) rotate(1deg); } }
+
+/* MARQUEE */
+.marquee-strip { background: var(--teal); overflow: hidden; padding: 14px 0; white-space: nowrap; }
+.marquee__track { display: inline-flex; gap: 3rem; animation: marquee 20s linear infinite; }
+.marquee__track span { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ABOUT */
+.about { padding: 100px 0; background: var(--dark-2); }
+.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative; }
+.about__img-wrap { border-radius: var(--radius); overflow: hidden; background: var(--mid); display: flex; align-items: center; justify-content: center; padding: 1.25rem; box-shadow: 0 16px 40px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05); transition: transform var(--transition), box-shadow var(--transition); aspect-ratio: 1; }
+.about__img-wrap:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(62,201,201,0.15); }
+.about__img-wrap img { mix-blend-mode: screen; width: 100%; object-fit: contain; }
+.about__img-wrap--wide { grid-column: 1 / -1; aspect-ratio: 16/9; }
+.about__badge { position: absolute; bottom: -20px; right: -10px; background: var(--teal); color: var(--dark); font-family: var(--font-display); font-size: 0.9rem; width: 82px; height: 82px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; box-shadow: 0 8px 24px rgba(62,201,201,0.3); animation: spin 20s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.about__body { font-size: 1.05rem; line-height: 1.75; color: var(--grey); margin-bottom: 1.25rem; }
+
+/* COLLECTION */
+.collection { padding: 100px 0; background: var(--dark); }
+.collection__header { text-align: center; margin-bottom: 3.5rem; }
+.products__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.product-card { background: var(--dark-2); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.06); transition: transform var(--transition), box-shadow var(--transition); }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); border-color: rgba(62,201,201,0.2); }
+.product-card--featured { border-color: rgba(62,201,201,0.3); }
+.product-card__img-wrap { position: relative; background: var(--mid); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 1.5rem; overflow: hidden; }
+.product-card__img-wrap img { max-height: 240px; width: auto; object-fit: contain; transition: transform 0.5s ease; mix-blend-mode: screen; }
+.product-card:hover .product-card__img-wrap img { transform: scale(1.06); }
+.product-card__tag { position: absolute; top: 14px; left: 14px; background: var(--orange); color: var(--dark); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+.product-card__tag--teal { background: var(--teal); }
+.product-card__info { padding: 1.25rem 1.5rem 1.5rem; }
+.product-card__info h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--cream); margin-bottom: 0.3rem; }
+.product-card__info p { font-size: 0.82rem; color: var(--grey); margin-bottom: 1rem; }
+.product-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.price { font-family: var(--font-display); font-size: 1.3rem; color: var(--cream); }
+
+/* JOIN */
+.join { position: relative; background: var(--dark-2); padding: 100px 0; overflow: hidden; }
+.join__blob { position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(62,201,201,0.07) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.join__content { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+.join__art { max-width: 380px; margin: 0 auto; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5)); animation: floatImg 8s ease-in-out infinite; mix-blend-mode: screen; }
+.join__form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.join__form input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 100px; padding: 14px 24px; color: var(--cream); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color var(--transition), background var(--transition); }
+.join__form input::placeholder { color: var(--grey); }
+.join__form input:focus { border-color: var(--teal); background: rgba(62,201,201,0.06); }
+.join__fine { font-size: 0.78rem; color: var(--grey); margin-top: 0.75rem; opacity: 0.7; }
+.join__success { display: none; margin-top: 1rem; background: rgba(62,201,201,0.12); border: 1px solid rgba(62,201,201,0.3); border-radius: var(--radius-sm); padding: 12px 20px; color: var(--teal); font-weight: 600; font-size: 0.95rem; }
+
+/* FOOTER */
+.footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 60px 0 32px; }
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer__logo img { height: 60px; width: auto; object-fit: contain; mix-blend-mode: screen; margin-bottom: 0.75rem; display: block; }
+.footer__brand p { font-size: 0.9rem; line-height: 1.65; color: var(--grey); }
+.footer__links { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer__links h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); margin-bottom: 0.5rem; }
+.footer__links a { font-size: 0.88rem; color: var(--grey); transition: color var(--transition); }
+.footer__links a:hover { color: var(--teal); }
+.footer__social h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); margin-bottom: 1rem; }
+.social__icons { display: flex; gap: 0.75rem; }
+.social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--grey); transition: all var(--transition); }
+.social-icon svg { width: 18px; height: 18px; }
+.social-icon:hover { background: var(--teal); border-color: var(--teal); color: var(--dark); transform: translateY(-2px); }
+.footer__bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: var(--grey); flex-wrap: wrap; gap: 0.5rem; }
+
+/* FADE IN */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; text-align: center; padding-top: 120px; min-height: auto; }
+  .hero__content { max-width: 100%; }
+  .hero__eyebrow { justify-content: center; }
+  .hero__sub { margin: 0 auto 2.5rem; }
+  .hero__ctas { justify-content: center; }
+  .hero__graphic { width: min(380px, 80vw); }
+  .about__grid { grid-template-columns: 1fr; gap: 3rem; }
+  .products__grid { grid-template-columns: 1fr 1fr; }
+  .join__content { grid-template-columns: 1fr; gap: 3rem; }
+  .join__art { max-width: 280px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .nav__links { display: none; }
+  .nav__burger { display: flex; }
+  .products__grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+  .about__imgs { grid-template-columns: 1fr; }
+  .about__img-wrap--wide { grid-column: 1; aspect-ratio: 1; }
+}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">
+      <img src="https://www.genspark.ai/api/files/s/4dOsRbT5" alt="Scotty Crew" />
+    </a>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#collection">Shop</a></li>
+      <li><a href="#join">Join the Crew</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#collection">Shop</a>
+    <a href="#join">Join the Crew</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg-shapes">
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">New Drop — Spring '26</p>
+    <h1 class="hero__title">Live Free.<br/>Ride or Die.</h1>
+    <p class="hero__sub">Beach-born threads for the ones who don't play it safe.</p>
+    <div class="hero__ctas">
+      <a href="#collection" class="btn btn--primary">Shop the Drop</a>
+      <a href="#join" class="btn btn--ghost">Join the Crew</a>
+    </div>
+  </div>
+  <div class="hero__graphic">
+    <img src="https://www.genspark.ai/api/files/s/6HiWywfo" alt="Scotty Crew" class="hero__img-main" />
+    <img src="https://www.genspark.ai/api/files/s/LbBao2jN" alt="Skull" class="hero__img-skull" />
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee__track">
+    <span>☠ SCOTTY CREW</span><span>✦ JOIN THE CREW</span>
+    <span>🌴 BEACH VIBES</span><span>☀ RIDE OR DIE</span>
+    <span>☠ SCOTTY CREW</span><span>✦ JOIN THE CREW</span>
+    <span>🌴 BEACH VIBES</span><span>☀ RIDE OR DIE</span>
+    <span>☠ SCOTTY CREW</span><span>✦ JOIN THE CREW</span>
+    <span>🌴 BEACH VIBES</span><span>☀ RIDE OR DIE</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__imgs fade-in">
+        <div class="about__img-wrap about__img-wrap--wide">
+          <img src="https://www.genspark.ai/api/files/s/MOxGmXmE" alt="Beach Bones" />
+        </div>
+        <div class="about__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/DS6YobZ1" alt="UFO Island" />
+        </div>
+        <div class="about__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/HQq2f1c5" alt="Dead Tired" />
+        </div>
+        <div class="about__badge">EST<br/>2024</div>
+      </div>
+      <div class="about__text fade-in" style="transition-delay:0.15s">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">Built for the Ones Who Stay Till Last Call</h2>
+        <p class="about__body">Scotty Crew isn't just a brand — it's a state of mind. Born out of late nights, beach bonfires, and a healthy disregard for the rules.</p>
+        <p class="about__body">We make clothes for people who show up, stay weird, and keep the good vibes going no matter what. A little rough around the edges, a lot of fun.</p>
+        <a href="#collection" class="btn btn--primary">Explore the Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="container">
+    <div class="collection__header fade-in">
+      <p class="section-label">Latest Drop</p>
+      <h2 class="section-title">The Collection</h2>
+    </div>
+    <div class="products__grid">
+
+      <div class="product-card fade-in" style="transition-delay:0.05s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/HQq2f1c5" alt="Dead Tired Tee" />
+          <span class="product-card__tag">Best Seller</span>
+        </div>
+        <div class="product-card__info">
+          <h3>Dead Tired Tee</h3>
+          <p>Classic Fit · 100% Cotton</p>
+          <div class="product-card__footer">
+            <span class="price">$38</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card product-card--featured fade-in" style="transition-delay:0.1s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/b276xe6r" alt="Kraken Tee" />
+          <span class="product-card__tag product-card__tag--teal">New</span>
+        </div>
+        <div class="product-card__info">
+          <h3>Kraken Tee</h3>
+          <p>Oversized Fit · Heavyweight</p>
+          <div class="product-card__footer">
+            <span class="price">$44</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" style="transition-delay:0.15s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/MOxGmXmE" alt="Beach Bones Tee" />
+        </div>
+        <div class="product-card__info">
+          <h3>Beach Bones Tee</h3>
+          <p>Relaxed Fit · Washed Cotton</p>
+          <div class="product-card__footer">
+            <span class="price">$42</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" style="transition-delay:0.2s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/Pt22RVNV" alt="Cheers Tee" />
+        </div>
+        <div class="product-card__info">
+          <h3>Cheers Tee</h3>
+          <p>Classic Fit · 100% Cotton</p>
+          <div class="product-card__footer">
+            <span class="price">$40</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in" style="transition-delay:0.25s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/DS6YobZ1" alt="Abducted Tee" />
+          <span class="product-card__tag">Fan Fav</span>
+        </div>
+        <div class="product-card__info">
+          <h3>Abducted Tee</h3>
+          <p>Relaxed Fit · Pigment Dyed</p>
+          <div class="product-card__footer">
+            <span class="price">$46</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card product-card--featured fade-in" style="transition-delay:0.3s">
+        <div class="product-card__img-wrap">
+          <img src="https://www.genspark.ai/api/files/s/6HiWywfo" alt="Scotty Circle Tee" />
+          <span class="product-card__tag product-card__tag--teal">New</span>
+        </div>
+        <div class="product-card__info">
+          <h3>Scotty Circle Tee</h3>
+          <p>Oversized · Premium Heavyweight</p>
+          <div class="product-card__footer">
+            <span class="price">$48</span>
+            <button class="btn btn--small">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="join__blob"></div>
+  <div class="container">
+    <div class="join__content">
+      <img src="https://www.genspark.ai/api/files/s/b276xe6r" alt="Join the Crew" class="join__art fade-in" />
+      <div class="fade-in" style="transition-delay:0.1s">
+        <p class="section-label">Be Part of It</p>
+        <h2 class="section-title">Join the Crew</h2>
+        <p style="color:var(--cream);opacity:0.8;margin-bottom:2rem;font-size:1.05rem;line-height:1.7">Get early access to drops, exclusive crew-only deals, and behind-the-scenes chaos. Drop your email and become one of us.</p>
+        <form class="join__form" onsubmit="handleSignup(event)">
+          <input type="email" placeholder="your@email.com" required />
+          <button type="submit" class="btn btn--primary">I'm In</button>
+        </form>
+        <p class="join__fine">No spam. Only the good stuff. Unsubscribe anytime.</p>
+        <div class="join__success" id="joinSuccess">☠ Welcome to the crew!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <img src="https://www.genspark.ai/api/files/s/4dOsRbT5" alt="Scotty Crew" />
+        </div>
+        <p>Beach-born. Crew-raised.<br/>Ride or die, always.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Shop</h4>
+        <a href="#">New Arrivals</a>
+        <a href="#">Tees</a>
+        <a href="#">Hoodies</a>
+        <a href="#">Accessories</a>
+      </div>
+      <div class="footer__links">
+        <h4>Info</h4>
+        <a href="#">About</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__social">
+        <h4>Follow the Crew</h4>
+        <div class="social__icons">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.88a8.23 8.23 0 004.84 1.55V7a4.85 4.85 0 01-1.07-.31z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Scotty Crew. All rights reserved.</p>
+      <p>Made with ☠ by the crew.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger = document.getElementById('burger');
+const menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  menu.classList.toggle('open');
+  const [a,b,c] = burger.querySelectorAll('span');
+  if (menu.classList.contains('open')) {
+    a.style.transform='rotate(45deg) translate(5px,5px)'; b.style.opacity='0'; c.style.transform='rotate(-45deg) translate(5px,-5px)';
+  } else { [a,b,c].forEach(s=>{s.style.transform='';s.style.opacity='';}); }
+});
+menu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{
+  menu.classList.remove('open');
+  burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+}));
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 50 ? 'rgba(22,20,16,0.97)' : 'rgba(22,20,16,0.85)';
+});
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+function handleSignup(e) {
+  e.preventDefault(); e.target.style.display='none';
+  document.getElementById('joinSuccess').style.display='block';
+}
+document.querySelectorAll('.btn--small').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const orig = btn.textContent; btn.textContent='✓ Added!'; btn.style.background='#2aabab';
+    setTimeout(()=>{ btn.textContent=orig; btn.style.background=''; }, 1500);
+  });
+});
+</script>
+</body>
+</html>
